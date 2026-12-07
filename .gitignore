@@ -1,0 +1,14 @@
+node_modules/
+.expo/
+dist/
+web-build/
+*.apk
+*.aab
+*.ipa
+.env
+.env.*
+npm-debug.*
+.DS_Store
+app/ios/
+app/android/
+app/.claude/

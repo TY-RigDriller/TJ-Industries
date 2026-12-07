@@ -1,0 +1,10 @@
+# Netlify: "Add new site" > "Import from Git" > this repo. Base directory: website
+[build]
+  publish = "."
+  command = "node ../tools/build-single.mjs"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

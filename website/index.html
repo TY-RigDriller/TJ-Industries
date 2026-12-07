@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TJ Industries — Reliable work, delivered on time</title>
+<meta name="description" content="TJ Industries: fabrication, installation and maintenance work, delivered on time. Send an enquiry and get a quote and a schedule. Call or WhatsApp +91 94434 23792.">
+<meta name="theme-color" content="#1f3a45">
+<link rel="canonical" href="https://tjindustries.in/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TJ Industries">
+<meta property="og:title" content="TJ Industries — Reliable work, delivered on time">
+<meta property="og:description" content="Tell us what you need. We reply with a quote and a schedule.">
+<meta property="og:url" content="https://tjindustries.in/">
+<meta property="og:image" content="https://tjindustries.in/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"TJ Industries","telephone":"+91 94434 23792","email":"tjindustries_1993@yahoo.com","url":"https://tjindustries.in/","image":"https://tjindustries.in/assets/og-image.png","slogan":"Reliable work, delivered on time."}
+</script>
+</head>
+<body>
+<div class="vbar" id="vbar" hidden><div class="wrap"><span>Owner mode: you are signed in.</span><span class="acts"><a class="btn alt sm" href="#owner" style="color:inherit;border-color:currentColor">Owner panel</a><button class="btn alt sm" id="logout" type="button" style="color:inherit;border-color:currentColor">Log out</button></span></div></div>
+<div class="offline" id="offline" hidden><div class="wrap" data-i18n="offlineBanner">You are offline. Showing saved content.</div></div>
+
+<header><div class="wrap top">
+  <a class="brand" href="#home" id="logo" aria-label="TJ Industries home"><span class="mark">TJ</span><span>Industries</span></a>
+  <nav aria-label="Main">
+    <a href="#home" data-v="home" data-i18n="home">Home</a>
+    <a href="#services" data-v="services" data-i18n="services">Services</a>
+    <a href="#project-gallery" data-v="project-gallery" data-i18n="projectGallery">Project gallery</a>
+    <a href="#enquiry" data-v="enquiry" data-i18n="enquiry">Enquiry</a>
+    <a href="#owner" data-v="owner" id="ownLink" hidden>Owner panel <span class="tag" id="ec0"></span></a>
+  </nav>
+  <div class="tools">
+    <button class="iconbtn" id="langBtn" type="button" hidden>العربية</button>
+    <button class="iconbtn" id="themeBtn" type="button" aria-label="Change theme"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span id="themeLbl">Auto</span></button>
+  </div>
+</div></header>
+
+<main>
+<!-- HOME -->
+<div class="hero" data-view="home"><div class="wrap">
+  <h1 id="tag">Reliable work, delivered on time.</h1>
+  <p id="sub">Tell us what you need. We reply with a quote and a schedule.</p>
+  <p class="acts" style="margin-top:26px"><a class="btn" href="#enquiry" data-i18n="sendEnquiry">Send an enquiry</a><a class="btn on-steel" href="#project-gallery" data-i18n="seeProjects">See our projects</a></p>
+</div></div>
+<section data-view="home" id="recent" hidden><div class="wrap"><div class="gh"><div><h2 data-i18n="recentWork">Recent work</h2><p data-i18n="recentWorkSub">A few photos from our completed projects.</p></div><a class="btn alt" href="#project-gallery" data-i18n="viewGallery">View full gallery</a></div><div id="recentList" class="rgrid"></div></div></section>
+<section data-view="home" id="baSec" style="background:var(--card)" hidden><div class="wrap"><h2 data-i18n="beforeAfter">Before and after</h2><div id="baBox"></div></div></section>
+<section data-view="home" id="aboutSec" hidden><div class="wrap"><h2 data-i18n="aboutUs">About us</h2><p class="about" id="about"></p></div></section>
+<section data-view="home" id="revSec" style="background:var(--card)" hidden><div class="wrap"><h2 data-i18n="reviews">What customers say</h2><div class="reviews" id="revList"></div></div></section>
+<section data-view="home" id="faqSec" hidden><div class="wrap" style="max-width:760px"><h2 data-i18n="faq">Questions and answers</h2><div class="faq" id="faqList"></div></div></section>
+<section data-view="home" id="mapSec" style="background:var(--card)" hidden><div class="wrap split">
+  <div id="mapCol"><h2 data-i18n="findUs">Find us</h2><p id="mapAddr"></p><p class="acts"><a class="btn" id="dirBtn" target="_blank" rel="noopener" data-i18n="directions">Get directions</a><a class="btn alt" id="pdfBtn" target="_blank" rel="noopener" hidden data-i18n="profilePdf">Download company profile (PDF)</a></p></div>
+  <iframe class="map" id="mapFrame" title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</div></section>
+<section data-view="home" id="appSec" hidden><div class="wrap"><h2 data-i18n="getApp">Download our app</h2><p style="color:var(--mute);margin-top:-10px" data-i18n="getAppSub">Send enquiries and see our latest projects on your phone.</p><div class="dl"><a class="btn" id="playBtn" target="_blank" rel="noopener" hidden>Google Play</a><a class="btn" id="iosBtn" target="_blank" rel="noopener" hidden>App Store</a><a class="btn alt" id="apkBtn" rel="noopener" hidden data-i18n="apk">Download APK (Android)</a></div></div></section>
+
+<!-- SERVICES -->
+<section data-view="services"><div class="wrap"><h2 data-i18n="whatWeDo">What we do</h2><div class="svc" id="svc"></div></div></section>
+
+<!-- PROJECTS -->
+<section data-view="projects" style="background:var(--card)"><div class="wrap"><div class="gh"><div><h2 data-i18n="projectGallery">Project gallery</h2><p data-i18n="projectGallerySub">Photos of work TJ Industries has completed. Tap a project to see all its photos.</p></div></div><div id="projList" class="grid"></div></div></section>
+
+<!-- ENQUIRY -->
+<div data-view="enquiry" style="padding:56px 0"><div class="wrap" style="max-width:640px">
+  <form class="ticket" id="enquiry" autocomplete="on" novalidate>
+    <div class="seg" id="modeSeg" hidden><button type="button" data-mode="enquiry" aria-pressed="true" data-i18n="enquiryTab">Enquiry</button><button type="button" data-mode="quote" aria-pressed="false" data-i18n="quoteTab">Request a quote</button></div>
+    <h2 id="formTitle" data-i18n="sendEnquiry">Send an enquiry</h2>
+    <label><span data-i18n="yourName">Your name</span><input name="name" required maxlength="80" autocomplete="name"></label>
+    <label><span data-i18n="phoneLabel">Phone / WhatsApp number (with country code)</span><span class="phone"><input name="cc" value="+91" inputmode="tel" maxlength="5" aria-label="Country code"><input name="phone" type="tel" required maxlength="20" placeholder="94434 23792" autocomplete="tel-national"></span></label>
+    <label><span data-i18n="emailOptional">Email (optional)</span><input name="email" type="email" maxlength="120" autocomplete="email"></label>
+    <div id="quoteFields" hidden>
+      <span style="display:block;font-size:14px;font-weight:600" data-i18n="serviceNeeded">Service needed</span><div class="chips" id="svcChips" role="radiogroup"></div>
+      <label><span data-i18n="siteLocation">Site location</span><input name="location" maxlength="150"></label>
+      <label><span data-i18n="preferredDate">Preferred start date</span><input name="when" maxlength="60" placeholder="e.g. 15 January"></label>
+      <label><span data-i18n="budget">Approximate budget (optional)</span><input name="budget" maxlength="60"></label>
+    </div>
+    <label><span id="msgLbl" data-i18n="whatDoYouNeed">What do you need?</span><textarea name="message" maxlength="1000"></textarea></label>
+    <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+    <label class="chk"><input type="checkbox" name="optin" checked><span data-i18n="optin">Save my number so TJ Industries can send me a monthly update. I can opt out any time.</span></label>
+    <button class="btn" id="send" type="submit" data-i18n="sendEnquiryBtn">Send enquiry</button>
+    <p class="note" id="fmsg" role="status" hidden></p>
+    <p class="acts" id="after" hidden></p>
+    <p style="margin:16px 0 0"><a href="#privacy" style="color:var(--mute);font-size:14px" data-i18n="privacy" class="privLink">Privacy note</a></p>
+  </form>
+</div></div>
+
+<!-- PRIVACY -->
+<section data-view="privacy"><div class="wrap" style="max-width:720px"><h2 data-i18n="privacyTitle">Your privacy</h2><p id="privBody" style="white-space:pre-line"></p><p><a class="btn alt" href="#enquiry" data-i18n="sendEnquiry">Send an enquiry</a></p></div></section>
+
+<!-- OWNER -->
+<section class="owner" data-view="owner" hidden><div class="wrap">
+  <h2>Owner panel</h2>
+  <div class="tabs" id="tabs" role="tablist">
+    <button class="btn alt sm" data-t="enq" aria-pressed="true">Enquiries <span class="tag" id="ec"></span></button>
+    <button class="btn alt sm" data-t="con" aria-pressed="false">Customers and monthly reminder</button>
+    <button class="btn alt sm" data-t="proj" aria-pressed="false">Add project photos</button>
+    <button class="btn alt sm" data-t="man" aria-pressed="false">Manage</button>
+    <button class="btn alt sm" data-t="set" aria-pressed="false">Settings</button>
+  </div>
+
+  <div data-p="enq">
+    <p class="acts"><button class="btn alt sm" id="enqRefresh" type="button">Refresh</button></p>
+    <details style="margin-bottom:16px"><summary class="btn alt sm" style="display:inline-flex;cursor:pointer">Add an enquiry received on WhatsApp or email</summary>
+      <form id="enqForm" class="box" style="margin-top:12px;max-width:560px">
+        <label>Paste the message here (it fills the boxes below)<textarea id="paste" maxlength="1500"></textarea></label>
+        <div class="row"><label>Name<input name="name" maxlength="80"></label><label>Number (with country code)<input name="phone" type="tel" maxlength="20"></label></div>
+        <label>Email (optional)<input name="email" type="email" maxlength="120"></label>
+        <label>Message<textarea name="message" maxlength="1000"></textarea></label>
+        <label class="chk"><input type="checkbox" name="optin" checked><span>Save the number for monthly reminders</span></label>
+        <button class="btn" type="submit">Save to my lists</button><p class="note" id="emsg" role="status" hidden></p>
+      </form>
+    </details>
+    <div id="enqList"></div>
+  </div>
+
+  <div data-p="con" hidden>
+    <form class="row box" id="conForm"><label>Customer name<input name="name" maxlength="80"></label><label>Number (with country code)<input name="phone" type="tel" required maxlength="20" placeholder="+91 94434 23792"></label><label>Email (optional)<input name="email" type="email" maxlength="120"></label><button class="btn" type="submit">Add number</button></form>
+    <p class="note" id="conMsg" role="status" hidden></p>
+    <label>Monthly reminder message (use {name} for the customer’s name)<textarea id="tpl"></textarea></label>
+    <p><button class="btn alt sm" id="saveTpl" type="button" hidden>Save message</button></p>
+    <p id="due" style="font-weight:600"></p>
+    <p class="acts"><button class="btn" id="sendAll" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg> Send Reminder to All</button><button class="btn alt sm" id="csv" type="button">Download all numbers (CSV)</button></p>
+    <div class="item new" id="queue" hidden><div class="m" id="qt" role="status"></div><div class="acts"><button class="btn sm" id="qn" type="button"></button><button class="btn alt sm" id="qx" type="button">Stop</button></div></div>
+    <div class="row"><div class="seg" id="conFilter" style="margin:0"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="due" aria-pressed="false">Due only</button></div><label style="flex:1 1 220px">Search<input id="conSearch" type="search" placeholder="Name, number or email"></label></div>
+    <div id="conList"></div>
+  </div>
+
+  <div data-p="proj" hidden>
+    <form id="projForm" style="max-width:560px">
+      <label>Project name<input name="title" maxlength="100"></label>
+      <label>Short description (optional)<textarea name="desc" maxlength="500"></textarea></label>
+      <div style="margin-bottom:12px"><span style="display:block;font-size:14px;font-weight:600;margin-bottom:6px">Add photos (large photos are made smaller automatically), then tap Upload.</span>
+        <span style="position:relative;display:inline-block;vertical-align:middle"><span class="btn" id="pb" style="pointer-events:none">Add file</span><input id="pick" type="file" accept="image/*" multiple aria-label="Add file" style="position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;cursor:pointer"></span>
+        <span style="position:relative;display:inline-block;vertical-align:middle;margin-inline-start:6px"><span class="btn alt" style="pointer-events:none">Take photo</span><input id="cam" type="file" accept="image/*" capture="environment" aria-label="Take photo" style="position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;cursor:pointer"></span>
+        <span id="pn" style="margin-inline-start:12px;color:var(--mute)">No file added yet</span>
+        <div id="picked" class="picked"></div><p class="note" id="pnote" role="status" hidden></p>
+      </div>
+      <label class="chk" id="baWrap" hidden><input type="checkbox" name="ba"><span>The first two photos are a before / after pair (shows the comparison slider)</span></label>
+      <button class="btn" id="padd" type="submit">Upload</button>
+      <p class="note" id="pmsg" role="status" hidden></p>
+      <p class="acts" id="pretry" hidden><button class="btn sm" type="button" id="pretryBtn">Retry</button></p>
+    </form>
+  </div>
+
+  <div data-p="man" hidden>
+    <div class="seg" id="manSeg"><button type="button" data-m="projects" aria-pressed="true">Projects</button><button type="button" data-m="services" aria-pressed="false">Services</button><button type="button" data-m="content" aria-pressed="false">Tagline &amp; contact</button><button type="button" data-m="extras" aria-pressed="false">Extra features</button></div>
+    <div data-mp="projects"><div id="manProjects"></div></div>
+    <div data-mp="services" hidden><p style="color:var(--mute)">These show on the Services page of the app and website.</p><div id="svcEdit"></div><p><button class="btn" id="saveSvc" type="button">Save services</button></p></div>
+    <div data-mp="content" hidden><form id="contentForm" style="max-width:640px">
+      <label>Tagline (home page headline)<input name="tagline" maxlength="120"></label>
+      <label>Sub-line<textarea name="sub" maxlength="200"></textarea></label>
+      <label>About us<textarea name="about" maxlength="2000" style="min-height:140px"></textarea></label>
+      <label>Address (shown in the footer)<input name="address" maxlength="300"></label>
+      <label>Google Maps search for directions<input name="mapsQuery" maxlength="200" placeholder="TJ Industries, City"></label>
+      <label>Phone shown to customers<input name="phone" maxlength="30"></label>
+      <label>WhatsApp number (digits with country code)<input name="whatsapp" maxlength="20"></label>
+      <label>Email shown to customers<input name="email" type="email" maxlength="120"></label>
+      <label>Send new-enquiry emails to<input name="ownerEmail" type="email" maxlength="120"></label>
+      <button class="btn" type="submit">Save</button>
+    </form></div>
+    <div data-mp="extras" hidden><form id="extrasForm" style="max-width:640px">
+      <h3>Switch features on or off</h3><p style="color:var(--mute);margin-top:0">Applies to both the app and the website.</p><div id="featList"></div>
+      <h3 style="margin-top:24px">FAQ</h3><div id="faqEdit"></div>
+      <h3 style="margin-top:24px">Customer reviews</h3><div id="revEdit"></div>
+      <h3 style="margin-top:24px">Links</h3>
+      <label>Company profile PDF link<input name="profilePdfUrl" placeholder="https://drive.google.com/…"></label>
+      <label>Google Play link<input name="playUrl" placeholder="https://play.google.com/store/apps/details?id=…"></label>
+      <label>App Store link<input name="appStoreUrl" placeholder="https://apps.apple.com/…"></label>
+      <label>Direct APK download link<input name="apkUrl" placeholder="https://…/tj-industries.apk"></label>
+      <button class="btn" type="submit">Save</button>
+    </form></div>
+  </div>
+
+  <div data-p="set" hidden>
+    <form id="pwForm" class="box" style="max-width:520px"><h3>Change the owner password</h3><p style="color:var(--mute);margin-top:0">Used for the app and the website. Stored hashed in your Google Sheet. The default is 1066.</p>
+      <label>New password<input name="p1" type="password" maxlength="64" autocomplete="new-password"></label><label>Type it again<input name="p2" type="password" maxlength="64" autocomplete="new-password"></label>
+      <button class="btn" type="submit">Change password</button><p class="note" id="pwMsg" role="status" hidden></p></form>
+    <form id="urlForm" class="box" style="max-width:520px"><h3>Backend URL (this browser only)</h3><p style="color:var(--mute);margin-top:0">Normally set in config.js. Use this to point this browser to a different Apps Script deployment.</p>
+      <label>Apps Script web app URL<input name="url" placeholder="https://script.google.com/macros/s/…/exec"></label>
+      <p class="acts"><button class="btn alt sm" type="button" id="urlTest">Test</button><button class="btn sm" type="submit">Save</button><button class="btn alt sm" type="button" id="urlReset">Use config.js</button></p><p class="note" id="urlMsg" role="status" hidden></p></form>
+    <p style="color:var(--mute)">Push notifications are received by the owner’s phone through the TJ Industries app (Owner panel › Settings in the app).</p>
+  </div>
+</div></section>
+</main>
+
+<footer class="contact"><div class="wrap">
+  <div><h3>TJ Industries</h3><div id="addr"></div></div>
+  <div><h3 data-i18n="contact">Contact</h3><div id="ph"></div><div id="em"></div>
+    <p class="acts" style="margin-top:12px"><a class="btn sm" id="callb" data-i18n="callUs">Call us</a><a class="btn sm on-steel" id="wab" target="_blank" rel="noopener" data-i18n="whatsappUs">WhatsApp us</a><a class="btn sm on-steel" id="emb" data-i18n="emailUs">Email</a></p>
+    <p style="margin:12px 0 0"><a class="priv privLink" href="#privacy" data-i18n="privacy">Privacy note</a></p>
+  </div>
+</div></footer>
+
+<a class="fab" id="fab" target="_blank" rel="noopener" aria-label="WhatsApp us"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></a>
+
+<dialog id="lb" aria-label="Project photo viewer"><div class="lbwrap" id="lbwrap"><img id="lbi" class="lbi" alt=""><span class="lbc" id="lbc" aria-live="polite"></span></div><div class="lbb"><div><strong id="lbt"></strong><div id="lbd" style="color:var(--mute)"></div></div><div class="acts"><button class="btn alt sm" id="lbp" type="button" data-i18n="previous">Previous</button><button class="btn alt sm" id="lbn" type="button" data-i18n="next">Next</button><button class="btn sm" id="lbx" type="button" data-i18n="close">Close</button></div></div></dialog>
+<dialog id="dlg" style="width:min(420px,92vw)" aria-label="Dialog"><form method="dialog" style="padding:18px" id="dlgForm"><h3 id="dt" hidden></h3><p id="dm" style="margin:0 0 12px;font-weight:600;white-space:pre-line"></p><label id="dpl" hidden>Password<input id="dpw" type="password" autocomplete="current-password"></label><p class="note err" id="de" hidden></p><div class="acts" style="margin-top:12px"><button class="btn" id="dok" type="submit" value="ok">OK</button><button class="btn alt" id="dno" type="button">Cancel</button></div></form></dialog>
+<dialog id="sheet" class="sheet" aria-label="Choose"><div style="padding:18px"><h3 id="st"></h3><p id="sm" style="color:var(--mute);margin:0 0 6px"></p><div id="so"></div><button class="btn alt" id="sx" type="button" style="margin-top:14px;width:100%;justify-content:center">Cancel</button></div></dialog>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+{
+  "expo": {
+    "name": "TJ Industries",
+    "slug": "tj-industries",
+    "scheme": "tjindustries",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#1f3a45",
+    "primaryColor": "#d9480f",
+    "description": "TJ Industries — reliable work, delivered on time. Send an enquiry, see our projects and contact us.",
+    "ios": {
+      "bundleIdentifier": "com.tjindustries.app",
+      "supportsTablet": true,
+      "buildNumber": "1",
+      "infoPlist": {
+        "NSCameraUsageDescription": "TJ Industries uses the camera so the owner can photograph completed projects for the gallery.",
+        "NSPhotoLibraryUsageDescription": "TJ Industries uses your photos so the owner can add completed projects to the gallery.",
+        "ITSAppUsesNonExemptEncryption": false,
+        "LSApplicationQueriesSchemes": ["whatsapp", "mailto", "tel", "sms"]
+      }
+    },
+    "android": {
+      "package": "com.tjindustries.app",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#1f3a45",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "permissions": ["CAMERA", "POST_NOTIFICATIONS"],
+      "blockedPermissions": ["android.permission.RECORD_AUDIO"],
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-image",
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#1f3a45",
+          "dark": { "image": "./assets/splash-icon.png", "backgroundColor": "#0b1317" }
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification-icon.png",
+          "color": "#d9480f",
+          "defaultChannel": "enquiries"
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "TJ Industries uses your photos so the owner can add completed projects to the gallery.",
+          "cameraPermission": "TJ Industries uses the camera so the owner can photograph completed projects for the gallery.",
+          "microphonePermission": false
+        }
+      ],
+      "expo-mail-composer",
+      "expo-sharing",
+      "expo-web-browser",
+      "expo-updates"
+    ],
+    "extra": {
+      "eas": {}
+    }
+  }
+}
