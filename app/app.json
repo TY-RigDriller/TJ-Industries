@@ -18,7 +18,12 @@
         "NSCameraUsageDescription": "TJ Industries uses the camera so the owner can photograph completed projects for the gallery.",
         "NSPhotoLibraryUsageDescription": "TJ Industries uses your photos so the owner can add completed projects to the gallery.",
         "ITSAppUsesNonExemptEncryption": false,
-        "LSApplicationQueriesSchemes": ["whatsapp", "mailto", "tel", "sms"]
+        "LSApplicationQueriesSchemes": [
+          "whatsapp",
+          "mailto",
+          "tel",
+          "sms"
+        ]
       }
     },
     "android": {
@@ -30,8 +35,13 @@
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "permissions": ["CAMERA", "POST_NOTIFICATIONS"],
-      "blockedPermissions": ["android.permission.RECORD_AUDIO"],
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.POST_NOTIFICATIONS"
+      ],
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO"
+      ],
       "predictiveBackGestureEnabled": false
     },
     "web": {
@@ -47,7 +57,10 @@
           "imageWidth": 200,
           "resizeMode": "contain",
           "backgroundColor": "#1f3a45",
-          "dark": { "image": "./assets/splash-icon.png", "backgroundColor": "#0b1317" }
+          "dark": {
+            "image": "./assets/splash-icon.png",
+            "backgroundColor": "#0b1317"
+          }
         }
       ],
       [
@@ -72,7 +85,10 @@
       "expo-updates"
     ],
     "extra": {
-      "eas": {}
-    }
+      "eas": {
+        "projectId": "53cc6049-c575-43da-b207-a9ebf0b7c10c"
+      }
+    },
+    "owner": "ty.rigdriller"
   }
 }
