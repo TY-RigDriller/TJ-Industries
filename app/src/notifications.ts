@@ -16,13 +16,17 @@ Notifications.setNotificationHandler({
 
 export async function ensureChannel() {
   if (Platform.OS !== 'android') return;
-  await Notifications.setNotificationChannelAsync('enquiries', {
-    name: 'New enquiries',
-    importance: Notifications.AndroidImportance.HIGH,
-    sound: 'default',
-    vibrationPattern: [0, 250, 150, 250],
-    lightColor: '#d9480f',
-  });
+  try {
+    // No `sound` key: a HIGH-importance channel already uses the phone's default notification sound.
+    await Notifications.setNotificationChannelAsync('enquiries', {
+      name: 'New enquiries',
+      importance: Notifications.AndroidImportance.HIGH,
+      vibrationPattern: [0, 250, 150, 250],
+      lightColor: '#d9480f',
+    });
+  } catch {
+    // Some hosts (e.g. Expo Go) refuse channel setup; notifications then use the default channel.
+  }
 }
 
 export type PushResult = { ok: true; token: string } | { ok: false; reason: 'emulator' | 'denied' | 'no_project' | 'error'; message: string };
