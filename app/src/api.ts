@@ -42,7 +42,7 @@ type Json = Record<string, unknown>;
 
 async function call<T>(action: string, params: Json = {}, timeoutMs = 30000, url = backendUrl): Promise<T> {
   if (!url) {
-    throw new ApiError('not_configured', 'The app is not connected to the backend yet. Add the backend URL in Owner panel > Settings.');
+    throw new ApiError('not_configured', 'The app is not connected to the backend yet. Hold the TJ logo for 3 seconds to connect it (see the setup guide, step B).');
   }
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), timeoutMs);

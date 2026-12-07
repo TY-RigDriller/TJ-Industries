@@ -1,5 +1,5 @@
-import React from 'react';
-import { Pressable, Text, View } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { Keyboard, Pressable, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { OWNER_LONG_PRESS_MS, COMPANY } from '../config';
@@ -103,6 +103,17 @@ export function Footer() {
 export function FloatingWhatsApp() {
   const { site, openUrl } = useApp();
   const insets = useSafeAreaInsets();
+  // Hide while typing: otherwise the button rides up with the keyboard and covers the form.
+  const [keyboard, setKeyboard] = useState(false);
+  useEffect(() => {
+    const show = Keyboard.addListener('keyboardDidShow', () => setKeyboard(true));
+    const hide = Keyboard.addListener('keyboardDidHide', () => setKeyboard(false));
+    return () => {
+      show.remove();
+      hide.remove();
+    };
+  }, []);
+  if (keyboard) return null;
   return (
     <Pressable
       onPress={() => openUrl(waLink(site.settings.whatsapp))}

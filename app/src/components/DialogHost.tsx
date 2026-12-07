@@ -103,10 +103,13 @@ export function DialogHost() {
             <>
               {title(dialog.opts.title)}
               {msg(dialog.opts.message)}
-              <Text style={{ fontFamily: fonts.semi, fontSize: 14, color: colors.ink, marginBottom: 4 }}>Password</Text>
+              <Text style={{ fontFamily: fonts.semi, fontSize: 14, color: colors.ink, marginBottom: 4 }}>{dialog.opts.fieldLabel || 'Password'}</Text>
               <TextInput
                 autoFocus
-                secureTextEntry
+                secureTextEntry={!dialog.opts.plain}
+                keyboardType={dialog.opts.plain ? 'url' : 'default'}
+                placeholder={dialog.opts.placeholder}
+                placeholderTextColor={colors.mute}
                 value={pw}
                 onChangeText={(v) => {
                   setPw(v);
@@ -114,7 +117,7 @@ export function DialogHost() {
                 }}
                 autoCapitalize="none"
                 autoCorrect={false}
-                accessibilityLabel="Password"
+                accessibilityLabel={dialog.opts.fieldLabel || 'Password'}
                 onSubmitEditing={() => submit()}
                 style={{
                   borderWidth: 1,
@@ -146,7 +149,7 @@ export function DialogHost() {
     setBusy(false);
     if (problem) {
       setErr(problem);
-      setPw('');
+      if (!dialog.opts.plain) setPw('');
       return;
     }
     closeDialog();

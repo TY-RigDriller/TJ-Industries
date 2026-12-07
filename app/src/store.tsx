@@ -2,7 +2,7 @@ import React, { createContext, useCallback, useContext, useEffect, useMemo, useR
 import { AppState, DevSettings, I18nManager, Linking, useColorScheme } from 'react-native';
 import NetInfo from '@react-native-community/netinfo';
 import * as Updates from 'expo-updates';
-import { api, ApiError, setBackendUrl, setOwnerPin } from './api';
+import { api, ApiError, getBackendUrl, setBackendUrl, setOwnerPin } from './api';
 import { COMPANY, DEFAULT_BACKEND_URL, DEFAULT_FEATURES, FALLBACK_SETTINGS, LOCKOUT_SECONDS, MAX_WRONG_TRIES } from './config';
 import { translate, type Lang, type StringKey } from './i18n';
 import { flushQueue } from './offlineQueue';
@@ -17,7 +17,16 @@ export type Prefs = { theme: ThemePref; lang: Lang; backendUrl: string; notifica
 export type CustomerTab = 'home' | 'services' | 'projects' | 'enquiry';
 
 export type ConfirmOpts = { title?: string; message: string; okLabel?: string; cancelLabel?: string; danger?: boolean };
-export type PasswordOpts = { title?: string; message: string; okLabel?: string; onSubmit: (pw: string) => Promise<string | null> };
+export type PasswordOpts = {
+  title?: string;
+  message: string;
+  okLabel?: string;
+  /** Defaults to a hidden "Password" field; set fieldLabel/plain for another one-line answer (e.g. a URL). */
+  fieldLabel?: string;
+  plain?: boolean;
+  placeholder?: string;
+  onSubmit: (pw: string) => Promise<string | null>;
+};
 export type SheetOption = { label: string; description?: string; icon?: string; onPress: () => void };
 export type SheetOpts = { title: string; message?: string; options: SheetOption[] };
 
@@ -293,6 +302,33 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       setView('owner');
       return;
     }
+    if (!getBackendUrl()) {
+      // The password is checked by the backend, so connect it first (the Settings tab is behind the password).
+      const connected = await askPassword({
+        title: 'Connect the backend',
+        message: 'The app is not connected to your Google Sheet yet. Paste the Apps Script web app URL (see the setup guide, step B).',
+        fieldLabel: 'Backend URL',
+        plain: true,
+        placeholder: 'https://script.google.com/macros/s/…/exec',
+        okLabel: 'Connect',
+        onSubmit: async (raw) => {
+          const url = raw.trim();
+          if (!/^https:\/\/script\.google(usercontent)?\.com\/.+/.test(url)) {
+            return 'This does not look like an Apps Script web app URL. It should start with https://script.google.com/';
+          }
+          try {
+            await api.testUrl(url);
+          } catch (e) {
+            return e instanceof Error ? e.message : 'Could not connect. Check the URL and try again.';
+          }
+          setPrefs({ backendUrl: url });
+          setBackendUrl(url);
+          setTimeout(refreshSite, 100);
+          return null;
+        },
+      });
+      if (!connected) return;
+    }
     await askPassword({
       title: 'Owner panel',
       message: 'Enter the owner password.',
@@ -329,7 +365,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         }
       },
     });
-  }, [askPassword, setSessionPin]);
+  }, [askPassword, setSessionPin, setPrefs, refreshSite]);
 
   const value = useMemo<Ctx>(
     () => ({
